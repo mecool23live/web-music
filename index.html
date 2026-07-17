@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Background Music</title>
+</head>
+
+<body>
+
+<audio id="bgMusic" autoplay loop>
+  <source src="ankara_messi.mp3" type="audio/mpeg">
+</audio>
+
+<button id="playButton" onclick="playMusic()">
+  🔊 Play Music
+</button>
+
+<script>
+  const music = document.getElementById("bgMusic");
+  const button = document.getElementById("playButton");
+
+  music.volume = 0.5;
+
+  // Try automatic playback
+  music.play()
+    .then(() => {
+      button.style.display = "none";
+    })
+    .catch(() => {
+      // Browser blocked autoplay
+      button.style.display = "block";
+    });
+
+  function playMusic() {
+    music.play();
+    button.style.display = "none";
+  }
+</script>
+
+</body>
+</html>
